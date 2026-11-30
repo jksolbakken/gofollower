@@ -15,13 +15,14 @@ jobs:
   automerge:
     runs-on: ubuntu-latest
     name: automerge
-    permissions:
-      contents: write        # Required to perform the merge commit
-      pull-requests: write   # Required to merge PRs (and approve if auto-approve is enabled)
-      checks: read           # Required to read check runs (update-branch-before-merge)
-      statuses: read         # Required to read commit statuses (update-branch-before-merge)
     steps:
-      - name: Automerge Dependabot PRs
-        uses: navikt/automerge-dependabot@v1.2.2
+      - uses: actions/create-github-app-token@v2.2.2
+        id: app-token
         with:
-          token: ${{ github.token }}
+          app-id: ${{ vars.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_PEM }}
+          permission-pull-requests: write
+      - name: Automerge Dependabot PRs
+        uses: navikt/automerge-dependabot@v1.8.0
+        with:
+          token: ${{ steps.app-token.outputs.token }}
