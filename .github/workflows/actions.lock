@@ -5,7 +5,8 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/actions.lock': []
     '.github/workflows/automerge-dependabot.yaml':
-        - 'navikt/automerge-dependabot@v1.2.2'
+        - 'actions/create-github-app-token@v2.2.2'
+        - 'navikt/automerge-dependabot@v1.8.0'
     '.github/workflows/main.yaml':
         - 'actions/checkout@v6.0.2'
         - 'actions/checkout@v7.0.1'
@@ -32,6 +33,11 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/create-github-app-token@v2.2.2':
+        ref: 'v2.2.2'
+        commit: 'sha1-fee1f7d63c2ff003460e3d139729b119787bc349'
+        owner_id: 44036562
+        repo_id: 642580244
     'actions/setup-go@v5.0.0':
         ref: 'v5.0.0'
         commit: 'sha1-0c52d547c9bc32b1aa3301fd7a9cb496313a4491'
@@ -60,9 +66,9 @@ dependencies:
         commit: 'sha1-a4f02ab5355a589de60d917a659ce617ed19b3de'
         owner_id: 24697112
         repo_id: 209873006
-    'navikt/automerge-dependabot@v1.2.2':
-        ref: 'v1.2.2'
-        commit: 'sha1-5251eeb0334b52a273adce4d305b5ae579b7eb26'
+    'navikt/automerge-dependabot@v1.8.0':
+        ref: 'v1.8.0'
+        commit: 'sha1-69852d2204654904759e85f88f4a45bbf8854905'
         owner_id: 11848947
         repo_id: 982732266
     'sigstore/cosign-installer@v4.1.3':
